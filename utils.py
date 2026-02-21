@@ -1,3 +1,5 @@
+import re
+
 def compute_credibility(url: str):
 
     academic_domains = ["nature.com", "acm.org", "pmc", "arxiv"]
@@ -20,3 +22,15 @@ def compute_credibility(url: str):
         return 0.3
 
     return 0.5
+
+
+
+def simple_relevance_score(query: str, snippet: str) -> float:
+    query_tokens = set(re.findall(r"\w+", query.lower()))
+    snippet_tokens = set(re.findall(r"\w+", snippet.lower()))
+
+    if not query_tokens:
+        return 0.0
+
+    overlap = query_tokens.intersection(snippet_tokens)
+    return len(overlap) / len(query_tokens)
